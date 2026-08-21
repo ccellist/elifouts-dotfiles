@@ -69,6 +69,12 @@ hl.monitor({ output = "eDP-1", mode = "highres", position = "auto", scale = 1.25
 -- Window Rules
 hl.window_rule({ match = { class = "^org.gnome.ControlCenter$" }, float = true })
 
+-- Layer Rules (swaync notification windows)
+hl.layer_rule({ match = { namespace = "^swaync-control-center$" }, blur = true })
+hl.layer_rule({ match = { namespace = "^swaync-control-center$" }, ignore_alpha = 0.5 })
+hl.layer_rule({ match = { namespace = "^swaync-notification-window$" }, blur = true })
+hl.layer_rule({ match = { namespace = "^swaync-notification-window$" }, ignore_alpha = 0.5 })
+
 -- Autostart (replaces exec-once from hyprland.conf)
 -- See https://wiki.hypr.land/Configuring/Basics/Autostart/
 hl.on("hyprland.start", function()
